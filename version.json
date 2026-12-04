@@ -1,7 +1,8 @@
 {
-  "build": 2026120403,
-  "version": "04 Des 2026 (3)",
+  "build": 2026120405,
+  "version": "04 Des 2026 (5)",
   "notes": [
-    "Tombol baru ▶ Panduan Video di samping langkah 1-2-3: video tutorial lengkap dengan suara."
+    "Laporan: data satu nasabah tidak lagi terpotong di batas halaman saat dicetak.",
+    "Judul kolom tampil ulang di setiap halaman cetak."
   ]
 }

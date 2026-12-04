@@ -38,6 +38,7 @@
   .rings i:nth-child(3) { left: 260px; background: var(--pg-green); opacity: .30; }
   .toprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .ver { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.8); }
+  .ver[hidden] { display: none; }
   .ver button { border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .ver button:hover { background: rgba(255,255,255,.18); }
   .upd { position: relative; z-index: 3; margin: -64px 0 14px; background: #fffbea; border: 1px solid #f1d27a; border-radius: 16px; padding: 14px 16px; box-shadow: 0 14px 30px -20px rgba(0,0,0,.5); }
@@ -62,7 +63,7 @@
     border-radius: 12px; padding: 8px 12px 8px 8px; font-size: 13.5px; font-weight: 600; }
   .step span { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--pg-lime); color: var(--pg-deep); font-weight: 800; font-size: 13px; }
 
-  .step.vid { cursor: pointer; font-family: inherit; color: var(--pg-deep); background: var(--pg-lime); border-color: var(--pg-lime); box-shadow: 0 8px 20px -10px rgba(191,215,48,.9); transition: .15s; }
+  .step.vid { margin-left: auto; cursor: pointer; font-family: inherit; color: var(--pg-deep); background: var(--pg-lime); border-color: var(--pg-lime); box-shadow: 0 8px 20px -10px rgba(191,215,48,.9); transition: .15s; }
   .step.vid span { background: var(--pg-deep); color: var(--pg-lime); font-size: 11px; }
   .step.vid:hover { transform: translateY(-1px); filter: brightness(1.05); }
   .vmodal { position: fixed; inset: 0; z-index: 100; background: rgba(0,20,16,.82); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px; }
@@ -128,6 +129,13 @@
   .opts input[type=date], .opts select, .opts input#outlet { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #f8faf9; color: var(--ink); font-weight: 500; }
   .opts .row { display: flex; gap: 6px; align-items: center; }
   .opts .row > input { flex: 1; min-width: 0; }
+  .syncrow { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .syncrow .sh { font-size: 13px; font-weight: 800; color: var(--ink); } .syncrow .sh i { font-weight: 500; color: var(--muted); }
+  .syncrow .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .syncrow .row[hidden] { display: none; }
+  .syncrow input { flex: 1; min-width: 220px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #f8faf9; }
+  .syncrow small { font-size: 12px; color: var(--muted); line-height: 1.5; font-weight: 500; }
+  .sstate { font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); }
+  .sstate.err { background: var(--red-soft); color: var(--red); } .sstate.busy { background: #eef0f2; color: #3b444c; }
   .opts .pfx { font-size: 14px; color: var(--ink); font-weight: 700; }
 
   /* ---------- laporan ---------- */
@@ -154,6 +162,10 @@
   .follow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding: 10px 12px; background: #f7faf8; border: 1px solid var(--line); border-radius: 12px; }
   .follow .fl { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-right: 4px; }
   .follow .fl i { text-transform: none; font-weight: 500; letter-spacing: 0; }
+  .po { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  @media (max-width: 720px) { .po { flex-wrap: wrap; } }
+  .po span { font-size: 11.5px; color: var(--muted); font-style: italic; margin-right: 2px; }
+  .po .fo { padding: 5px 9px; font-size: 12px; }
   .fo { border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: .15s; }
   .fo:hover { border-color: #b8c7bf; }
   .fo.on[data-fo=tel], .fo.on[data-fo=hp] { background: var(--red-soft); border-color: var(--red); color: var(--red); font-weight: 700; }
@@ -179,6 +191,7 @@
   .loans li:first-child { border-top: 0; }
   .loans li b { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
   .loans li span { color: var(--muted); }
+  .loans li span.pbadge { color: var(--pg-dark); background: #eaf6d5; border: 1px solid #c9e39a; font-weight: 800; font-size: 12px; padding: 1px 8px; border-radius: 999px; }
   .phones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: flex-start; }
   .phone { border: 1px solid var(--line); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 7px; background: #fff; }
   .phone.ex { border-color: #b9d9c7; background: #f6fbf8; }
@@ -435,7 +448,7 @@ const saveLog = () => { try { localStorage.setItem(LS, JSON.stringify(log)); } c
 const entry = (sbg, p) => { const e = log[sbg + '|' + p]; return e && e.d === todayKey() ? e : null; };
 const lastDate = (sbg, p) => { const e = log[sbg + '|' + p]; return e && e.d !== todayKey() ? e.d : null; };
 const gEntry = (g, p) => entry(g.loans[0].sbg, p);           // all loans in a group share status
-const setG = (g, p, patch) => { for (const l of g.loans) { const k = l.sbg + '|' + p; const e = entry(l.sbg, p) || { d: todayKey(), sent: false, s: '' }; log[k] = { ...e, ...patch, d: todayKey() }; } saveLog(); };
+const setG = (g, p, patch) => { for (const l of g.loans) { const k = l.sbg + '|' + p; const e = entry(l.sbg, p) || { d: todayKey(), sent: false, s: '' }; log[k] = { ...e, ...patch, d: todayKey(), _w: Date.now() }; syncEv('log', l.sbg, p, { sent: !!log[k].sent, s: log[k].s || '', d: log[k].d }); } saveLog(); };
 const STATUS = { c2: 'WA Centang 2', c1: 'WA Centang 1', none: 'Tidak Ada WA' };
 
 // ---------- state & rendering ----------
@@ -446,20 +459,89 @@ try { extra = JSON.parse(localStorage.getItem(EX) || '{}'); } catch (e) { extra 
 const saveExtra = () => { try { localStorage.setItem(EX, JSON.stringify(extra)); } catch (e) {} };
 // tindak lanjut opsional per nasabah (pilih salah satu) + kirim surat, direset tiap hari
 // { sbg: { d: 'YYYY-M-D', opt: 'tel'|'hp'|'pj'|'lelang', surat: 1 } }
-const FU = 'waJatuhTempo.follow.v2';
+const FU = 'waJatuhTempo.follow.v3';   // { sbg: { d, surat, po: { nomorHP: opsi } } }
 const OPTS = [['tel', '☎ Telpon Tidak Diangkat', 'Telpon Tidak Diangkat'], ['hp', '✗ Nomor HP Salah', 'Nomor HP Salah'], ['pj', '↻ Rencana Perpanjang / Tebus', 'Rencana Perpanjang / Tebus'], ['lelang', '⚖ Minta Dilelang', 'Minta Dilelang']];
 const OPT_TXT = Object.fromEntries(OPTS.map(o => [o[0], o[2]]));
 let follow = {};
 try { follow = JSON.parse(localStorage.getItem(FU) || '{}'); } catch (e) { follow = {}; }
 const fuOf = (loans) => { for (const l of loans) { const f = follow[l.sbg]; if (f && f.d === todayKey()) return f; } return {}; };
-const fuSet = (gid, patch) => { for (const sbg of gid.split(',')) { const f = follow[sbg] && follow[sbg].d === todayKey() ? follow[sbg] : { d: todayKey() }; Object.assign(f, patch); for (const k in f) if (f[k] === '' || f[k] === 0) delete f[k]; follow[sbg] = f; } try { localStorage.setItem(FU, JSON.stringify(follow)); } catch (e) {} };
-const fuGet = (loans, k) => k === 'surat' ? !!fuOf(loans).surat : fuOf(loans).opt === k;
+const fuSet = (gid, patch) => { for (const sbg of gid.split(',')) { const f = follow[sbg] && follow[sbg].d === todayKey() ? follow[sbg] : { d: todayKey() }; if (patch.po) { f.po = { ...(f.po || {}), ...patch.po }; for (const p in f.po) if (!f.po[p]) delete f.po[p]; } if ('surat' in patch) f.surat = patch.surat; for (const k in f) if (f[k] === '' || f[k] === 0) delete f[k]; f._w = Date.now(); follow[sbg] = f; syncEv('fu', sbg, '', { opt: f.opt || '', surat: f.surat ? 1 : 0, d: f.d }); } try { localStorage.setItem(FU, JSON.stringify(follow)); } catch (e) {} };
+const fuGet = (loans, k) => k === 'surat' ? !!fuOf(loans).surat : Object.values(fuOf(loans).po || {}).includes(k);
+const phoneOpt = (loans, p) => (fuOf(loans).po || {})[p] || '';
 const isSurat = (loans) => fuGet(loans, 'surat');
-const followText = (loans) => OPT_TXT[fuOf(loans).opt] || '';
+const followText = () => '';
 const FOLLOW = [...OPTS, ['surat', '✉ Kirim Surat', 'Kirim Surat']];
 const extraFor = (loans) => [...new Set(loans.flatMap(l => extra[l.sbg] || []))];
-const addExtra = (gid, n) => { for (const k of gid.split(',')) { const a = extra[k] || (extra[k] = []); if (!a.includes(n)) a.push(n); } saveExtra(); };
-const delExtra = (gid, n) => { for (const k of gid.split(',')) { extra[k] = (extra[k] || []).filter(x => x !== n); if (!extra[k].length) delete extra[k]; } saveExtra(); };
+const addExtra = (gid, n) => { for (const k of gid.split(',')) { const a = extra[k] || (extra[k] = []); if (!a.includes(n)) a.push(n); syncEv('ex', k, '', extra[k]); } saveExtra(); };
+const delExtra = (gid, n) => { for (const k of gid.split(',')) { extra[k] = (extra[k] || []).filter(x => x !== n); syncEv('ex', k, '', extra[k]); if (!extra[k].length) delete extra[k]; } saveExtra(); };
+
+// ---------- sinkron riwayat ke Google Sheet (opsional, versi offline) ----------
+// event: { w: waktu ms, k: no kontrak, p: no HP, j: 'log'|'fu'|'ex', v: JSON }
+const SY = 'waJatuhTempo.sync.v1';
+let sync = {};
+try { sync = JSON.parse(localStorage.getItem(SY) || '{}'); } catch (e) { sync = {}; }
+const saveSync = () => { try { localStorage.setItem(SY, JSON.stringify(sync)); } catch (e) {} };
+const SYNC_ENABLED = false;   // fitur sinkron Google Sheet disimpan, belum dipakai
+const syncOn = () => SYNC_ENABLED && !!(sync.url && sync.tok);
+function syncEv(j, k, p, v) {
+  if (!syncOn()) return;
+  (sync.q = sync.q || []).push({ w: Date.now(), k: String(k), p: String(p || ''), j, v: JSON.stringify(v) });
+  saveSync(); clearTimeout(syncEv.t); syncEv.t = setTimeout(syncPush, 700);
+}
+function syncStatus(state, txt) {
+  const el = document.getElementById('syncState'); if (!el) return;
+  const t = new Date(); const hm = String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
+  el.className = 'sstate ' + state;
+  el.textContent = txt || (state === 'ok' ? `☁ Tersinkron ${hm}` : state === 'err' ? '⚠ Gagal sinkron — cek internet & pastikan browser login akun Google Pegadaian' : '☁ Menyinkronkan…');
+}
+// panggilan lewat <script> (JSONP): memakai login Google kantor yang sudah ada di browser
+function gas(params) {
+  return new Promise((resolve, reject) => {
+    const cb = '__waSync' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const s = document.createElement('script');
+    const done = () => { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
+    const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 25000);
+    window[cb] = (d) => { done(); resolve(d); };
+    s.onerror = () => { done(); reject(new Error('tidak terhubung')); };
+    s.src = sync.url + '?' + new URLSearchParams({ ...params, t: sync.tok, cb }).toString();
+    document.head.appendChild(s);
+  });
+}
+async function syncPush() {
+  if (!syncOn() || !(sync.q || []).length) return;
+  const ev = []; let len = 0;
+  for (const x of sync.q) { const l = encodeURIComponent(JSON.stringify(x)).length; if (ev.length && len + l > 5500) break; ev.push(x); len += l; }
+  try {
+    syncStatus('busy');
+    const r = await gas({ ev: JSON.stringify(ev) });
+    if (!r.ok) throw new Error(r.err || 'gagal');
+    sync.q = sync.q.slice(ev.length); saveSync(); syncStatus('ok');
+    if (sync.q.length) syncPush();
+  } catch (e) { syncStatus('err'); }
+}
+function applyRemote(rows) {
+  let changed = false;
+  for (const r of rows) {
+    const w = Number(r[0]), k = String(r[2]), p = String(r[3] || ''), j = r[4]; let v; try { v = JSON.parse(r[5]); } catch (e) { continue; }
+    if (j === 'log') { const key = k + '|' + p, cur = log[key]; if (!cur || !cur._w || cur._w < w) { log[key] = { sent: !!v.sent, s: v.s || '', d: v.d, _w: w }; changed = true; } }
+    else if (j === 'fu') { const cur = follow[k]; if (!cur || !cur._w || cur._w < w) { const f = { d: v.d, _w: w }; if (v.opt) f.opt = v.opt; if (v.surat) f.surat = 1; follow[k] = f; changed = true; } }
+    else if (j === 'ex') { const cw = (sync.exw || (sync.exw = {}))[k] || 0; if (cw < w) { if (Array.isArray(v) && v.length) extra[k] = v; else delete extra[k]; sync.exw[k] = w; changed = true; } }
+    sync.last = Math.max(sync.last || 0, w);
+  }
+  if (changed) { saveLog(); saveExtra(); try { localStorage.setItem(FU, JSON.stringify(follow)); } catch (e) {} }
+  saveSync();
+  return changed;
+}
+async function syncPull() {
+  if (!syncOn()) return;
+  try {
+    syncStatus('busy');
+    const r = await gas({ since: String(sync.last || 0) });
+    if (!r.ok) throw new Error(r.err || 'gagal');
+    if (applyRemote(r.rows || []) && data) render();
+    syncStatus('ok');
+  } catch (e) { syncStatus('err'); }
+}
 const $ = (id) => document.getElementById(id);
 const waMode = () => ($('waMode') || {}).value || 'web';
 const waLink = (p, msg) => waMode() === 'app'
@@ -529,7 +611,7 @@ function render() {
   let sentToday = 0, totalNo = 0; const cnt = { c2: 0, c1: 0, none: 0, blank: 0 };
   for (const g of gs) for (const p of g.valid) { totalNo++; const e = gEntry(g, p); if (e && e.sent) sentToday++; if (e && STATUS[e.s]) cnt[e.s]++; else cnt.blank++; }
   $('sSent').textContent = sentToday + ' / ' + totalNo;
-  $('rekap').innerHTML = `Rekap status nomor hari ini: <b>${cnt.c2}</b> Centang 2 · <b>${cnt.c1}</b> Centang 1 · <b>${cnt.none}</b> Tidak ada WA · <b>${cnt.blank}</b> belum ada status<br>Tindak lanjut: ${FOLLOW.map(([k, , t]) => `<b>${gs.filter(g => fuGet(g.loans, k)).length}</b> ${t}`).join(' · ')}`;
+  $('rekap').innerHTML = `Rekap status nomor hari ini: <b>${cnt.c2}</b> Centang 2 · <b>${cnt.c1}</b> Centang 1 · <b>${cnt.none}</b> Tidak ada WA · <b>${cnt.blank}</b> belum ada status<br>Tindak lanjut: ${OPTS.map(([k, , t]) => `<b>${gs.reduce((n, g) => n + g.valid.filter(p => phoneOpt(g.loans, p) === k).length, 0)}</b> ${t}`).join(' · ')} · <b>${gs.filter(g => isSurat(g.loans)).length}</b> Kirim Surat`;
 
   if (q) gs = gs.filter(g => g.nama.toLowerCase().includes(q) || g.loans.some(l => l.sbg.includes(q)));
   if (filter === 'todo') gs = gs.filter(g => g.valid.some(p => !(gEntry(g, p) || {}).sent));
@@ -549,7 +631,8 @@ function render() {
       const isEx = g.extra.includes(p);
       return `<div class="phone ${isEx ? 'ex' : ''}">${isEx ? `<div class="extag">Nomor tambahan <button title="Hapus nomor ini" data-delx="${esc(gid)}" data-phone="${p}">✕</button></div>` : ''}<a class="wa ${e.sent ? 'sent' : ''}" ${waMode() === 'app' ? '' : 'target="wa_tab"'} data-gid="${esc(gid)}" data-phone="${p}"
         href="${waLink(p, msg)}">${WA_ICON}${e.sent ? '✓ Terkirim ' : 'Kirim WA '}${showPhone(p)}</a>
-        <div class="st">${sb('c2', '✓✓ Centang 2')}${sb('c1', '✓ Centang 1')}${sb('none', '✗ Tidak ada WA')}</div></div>`;
+        <div class="st">${sb('c2', '✓✓ Centang 2')}${sb('c1', '✓ Centang 1')}${sb('none', '✗ Tidak ada WA')}</div>
+        ${STATUS[e.s] || phoneOpt(g.loans, p) ? `<div class="po"><span>(opsional)</span>${OPTS.map(([k, label]) => `<button type="button" class="fo ${phoneOpt(g.loans, p) === k ? 'on' : ''}" data-fo="${k}" data-gid="${esc(gid)}" data-phone="${p}">${label}</button>`).join('')}</div>` : ''}</div>`;
     }).join('');
     const bad = g.invalidRaw.map(p => `<span class="bad">Nomor tidak valid: ${esc(p)}</span>`).join('');
     const man = openAdd.has(gid) || !g.valid.length
@@ -563,9 +646,9 @@ function render() {
       <div class="top"><div class="who"><div class="av">${esc(g.nama.split(/\s+/).slice(0, 2).map(w => w[0]).join(''))}</div><div><div class="name">${esc(g.nama)}</div>
         <div class="meta">${g.loans.length} kredit · total ${rupiah(g.loans.reduce((s, l) => s + (l.pinjaman || 0), 0))}</div></div></div>
         <div class="tr">${dueBadge(g.due)}</div></div>
-      <ul class="loans">${g.loans.map(l => `<li><b>${l.sbg}</b><span>Pinjaman ${rupiah(l.pinjaman)}</span><span>Jatuh tempo ${fmtTgl(l.jatuhTempo)}</span></li>`).join('')}</ul>
+      <ul class="loans">${g.loans.map(l => `<li><b>${l.sbg}</b><span class="pbadge">${kodeProduk(l.sbg)}</span><span>Pinjaman ${rupiah(l.pinjaman)}</span><span>Jatuh tempo ${fmtTgl(l.jatuhTempo)}</span></li>`).join('')}</ul>
       <div class="phones">${btns}${bad}${man}</div>
-      ${showFU ? `<div class="follow"><span class="fl">Tindak lanjut <i>(opsional, pilih salah satu)</i></span>${OPTS.map(([k, label]) => { const on = fuGet(g.loans, k); return `<button type="button" class="fo ${on ? 'on' : ''}" data-fo="${k}" data-gid="${esc(gid)}">${label}</button>`; }).join('')}<label class="fu fs ${isSurat(g.loans) ? 'on' : ''}"><input type="checkbox" data-fu="surat" data-gid="${esc(gid)}" ${isSurat(g.loans) ? 'checked' : ''}> ✉ Kirim Surat</label></div>` : ''}
+      ${showFU ? `<div class="follow"><span class="fl"><i>Nasabah tidak merespons?</i></span><label class="fu fs ${isSurat(g.loans) ? 'on' : ''}"><input type="checkbox" data-fu="surat" data-gid="${esc(gid)}" ${isSurat(g.loans) ? 'checked' : ''}> ✉ Kirim Surat</label></div>` : ''}
       ${lastTxt}
       <div class="actions"><details><summary>Lihat pesan</summary><pre class="preview">${waFormat(msg)}</pre>
         <button class="ghost" data-copy="${gi}">Salin pesan</button></details></div>
@@ -595,7 +678,7 @@ $('list').addEventListener('click', async (e) => {
     return;
   }
   const fo = e.target.closest('[data-fo]');
-  if (fo) { const g = groups().find(x => x.loans.map(l => l.sbg).join(',') === fo.dataset.gid); const cur = g ? fuOf(g.loans).opt : ''; fuSet(fo.dataset.gid, { opt: cur === fo.dataset.fo ? '' : fo.dataset.fo }); render(); return; }
+  if (fo) { const g = groups().find(x => x.loans.map(l => l.sbg).join(',') === fo.dataset.gid); const p = fo.dataset.phone; const cur = g ? phoneOpt(g.loans, p) : ''; fuSet(fo.dataset.gid, { po: { [p]: cur === fo.dataset.fo ? '' : fo.dataset.fo } }); render(); return; }
   const ad = e.target.closest('[data-addno]');
   if (ad) { openAdd.add(ad.dataset.addno); render(); const i = document.querySelector(`input[data-man="${CSS.escape(ad.dataset.addno)}"]`); if (i) i.focus(); return; }
   const cc = e.target.closest('[data-mancancel]');
@@ -658,12 +741,16 @@ function reportGroups() {
     g.telp = list.map(x => x.telp);
     g.surat = isSurat(g.loans);
     g.follow = followText(g.loans);
+    // keterangan per nomor HP: status WA + opsional nomor itu; warna: hijau perpanjang/tebus, merah tidak ada WA/nomor salah/telpon tidak diangkat, lainnya kuning
     g.ket = list.map(x => {
-      if (!x.n) return 'No. HP Salah';
+      if (!x.n) return { text: 'No. HP Salah', kind: 'red' };
       const es = g.loans.map(l => entry(l.sbg, x.n)).filter(Boolean);
       const withS = es.find(e => STATUS[e.s]);
-      if (withS && STATUS[withS.s]) return STATUS[withS.s];
-      return es.some(e => e.sent) ? 'Terkirim (status belum dipilih)' : 'Belum dikirim';
+      const st = withS ? withS.s : '';
+      const base = st ? STATUS[st] : es.some(e => e.sent) ? 'Terkirim (status belum dipilih)' : 'Belum dikirim';
+      const opt = phoneOpt(g.loans, x.n);
+      const kind = opt === 'pj' ? 'green' : (st === 'none' || opt === 'tel' || opt === 'hp') ? 'red' : 'yellow';
+      return { text: base + (opt ? ', ' + OPT_TXT[opt] : ''), kind };
     });
   }
   out.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
@@ -672,60 +759,64 @@ function reportGroups() {
 
 const xmlEsc = (s) => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 function buildXlsx(groupsR, title) {
-  const cols = ['NO', 'NO TELP', 'NO KONTRAK', 'NAMA', 'TGL KREDIT', 'TGL TEMPO', 'UP', 'KETERANGAN', 'KIRIM SURAT'];
-  const L = 'ABCDEFGHI';
+  const cols = ['NO', 'NO TELP', 'NO KONTRAK', 'NAMA', 'PRODUK', 'TGL KREDIT', 'TGL TEMPO', 'UP', 'KETERANGAN', 'KIRIM SURAT'];
+  const L = 'ABCDEFGHIJ';
   const str = (ref, v, st) => `<c r="${ref}" t="inlineStr" s="${st}"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
   const num = (ref, v, st) => `<c r="${ref}" s="${st}"><v>${v}</v></c>`;
   const blank = (ref, st) => `<c r="${ref}" s="${st}"/>`;
-  // styles: 3 center, 4 Rp right, 5 kuning tengah, 6 kiri, 7 merah tengah, 8 kuning kiri, 9 merah kiri, 10 hijau tengah, 11 hijau kiri
-  const isBad = (k) => k === 'Tidak Ada WA' || k === 'No. HP Salah';
-  // hijau bila tindak lanjut "Minta Dilelang", merah bila semua nomor bermasalah
-  // hijau: Rencana Perpanjang / Tebus · merah: Tidak Ada WA / No. HP Salah / Telpon Tidak Diangkat / Nomor HP Salah · lainnya kuning
-  const fuBad = (fu) => fu === 'Telpon Tidak Diangkat' || fu === 'Nomor HP Salah';
-  const ketStyle = (ket, fu) => {
-    const one = ket.length === 1;
-    if (/Rencana Perpanjang/.test(fu || '')) return one ? 10 : 11;
-    if (fuBad(fu) || (one ? isBad(ket[0]) : ket.every(isBad))) return one ? 7 : 9;
-    return one ? 5 : 8;
-  };
-  const run = (text, bad, allBad) => `<r><rPr>${bad ? '<b/>' : ''}<sz val="11"/><color rgb="${bad && !allBad ? 'FFFF0000' : 'FF000000'}"/><rFont val="Calibri"/></rPr><t xml:space="preserve">${xmlEsc(text)}</t></r>`;
-  const ketCell = (ref, ket, fu) => {
-    const st = ketStyle(ket, fu);
-    if (ket.length === 1) return str(ref, ket[0] + (fu ? ', ' + fu : ''), st);
-    const allBad = st === 9 || st === 11;   // latar merah/hijau: teks hitam
-    const runs = ket.map((k, i) => run(`No. ${i + 1} : `, false, allBad) + run(k + (i < ket.length - 1 ? '\n' : ''), isBad(k), allBad)).join('')
-      + (fu ? run('\n' + fu, false, allBad) : '');
-    return `<c r="${ref}" t="inlineStr" s="${st}"><is>${runs}</is></c>`;
-  };
+  // gaya keterangan: kuning 5/8, merah 7/9, hijau 10/11 (tengah/kiri); teks tidak tebal
+  const KST = { yellow: [5, 8], red: [7, 9], green: [10, 11] };
+  const split = (total, n) => { const a = Array(n).fill(Math.floor(total / n)); for (let i = 0; i < total % n; i++) a[i]++; return a; };
   let sheet = `<row r="1" ht="20" customHeight="1">${str('A1', title[0], 1)}</row>`;
   sheet += `<row r="2" ht="18" customHeight="1">${str('A2', title[1], 12)}</row>`;
   sheet += `<row r="4" ht="18" customHeight="1">${cols.map((c, i) => str(L[i] + 4, c, 2)).join('')}</row>`;
-  const merges = ['A1:I1', 'A2:I2'];
+  const merges = ['A1:J1', 'A2:J2'];
   let n = 5, no = 0;
+  // pemotongan halaman: blok nasabah tidak boleh terbelah antar halaman
+  const COLW = [6, 17, 20, 30, 10, 14, 14, 15, 28, 15];
+  const sheetPt = COLW.reduce((a, w) => a + w * 7 + 5, 0) * 0.75;
+  const scale = Math.min(1, (11.69 - 0.8) * 72 / sheetPt);
+  const pageH = ((8.27 - 1.0) * 72 / scale) * 0.95;   // tinggi isi 1 halaman (pt, sebelum skala), cadangan 5%
+  const HEAD = 18, brks = []; let used = 20 + 18 + 15 + HEAD;
   for (const g of groupsR) {
-    const rows = g.loans.length, first = n, last = n + rows - 1;
-    const lines = Math.max(g.telp.length, g.ket.length === 1 ? Math.ceil((g.ket[0].length + (g.follow ? g.follow.length + 2 : 0)) / 30) : g.ket.length + (g.follow ? Math.ceil(g.follow.length / 30) : 0));
-    const ht = Math.max(15, Math.ceil((15 * lines) / rows) + (lines > rows ? 1 : 0));
-    g.loans.forEach((l, i) => {
-      const r = n + i, top = i === 0;
-      sheet += `<row r="${r}" ht="${ht}" customHeight="1">`
-        + num('A' + r, ++no, 3)
-        + (top ? str('B' + r, g.telp.join('\n'), 6) : blank('B' + r, 6))
-        + str('C' + r, l.sbg, 3)
-        + (top ? str('D' + r, g.nama, 6) : blank('D' + r, 6))
-        + str('E' + r, tglUp(l.tglKredit), 3) + str('F' + r, tglUp(l.jatuhTempo), 3)
-        + (l.pinjaman == null ? blank('G' + r, 4) : num('G' + r, l.pinjaman, 4))
-        + (top ? ketCell('H' + r, g.ket, g.follow) : blank('H' + r, ketStyle(g.ket, g.follow)))
-        + (g.surat ? (top ? str('I' + r, '✓ Kirim Surat', 10) : blank('I' + r, 10)) : blank('I' + r, 3))
+    let blockH = 0;
+    // 1 blok per nasabah: baris = max(jumlah kontrak, jumlah nomor HP); kontrak & nomor HP dibagi rata di dalam blok
+    const P = g.telp.length, Lc = g.loans.length, R = Math.max(P, Lc), first = n, last = n + R - 1;
+    const lsz = split(R, Lc), psz = split(R, P);
+    const loanAt = [], phoneAt = [];
+    lsz.forEach((k, i) => { for (let j = 0; j < k; j++) loanAt.push({ i, start: j === 0, span: k }); });
+    psz.forEach((k, i) => { for (let j = 0; j < k; j++) phoneAt.push({ i, start: j === 0, span: k }); });
+    const ketText = (i) => (P > 1 ? `No. ${i + 1} : ` : '') + g.ket[i].text;
+    const ketSt = (i) => KST[g.ket[i].kind][P > 1 ? 1 : 0];
+    for (let r = 0; r < R; r++) {
+      const row = n + r, la = loanAt[r], pa = phoneAt[r], l = g.loans[la.i];
+      const lines = Math.max(1, Math.ceil(ketText(pa.i).length / 27));
+      const ht = Math.max(15, Math.ceil((15 * lines) / pa.span) + 1);
+      const L1 = (col, cell, st) => la.start ? cell : blank(col + row, st);
+      blockH += ht;
+      sheet += `<row r="${row}" ht="${ht}" customHeight="1">`
+        + L1('A', num('A' + row, la.start ? ++no : 0, 3), 3)
+        + (pa.start ? str('B' + row, g.telp[pa.i], 6) : blank('B' + row, 6))
+        + L1('C', str('C' + row, l.sbg, 3), 3)
+        + (r === 0 ? str('D' + row, g.nama, 6) : blank('D' + row, 6))
+        + L1('E', str('E' + row, kodeProduk(l.sbg), 3), 3)
+        + L1('F', str('F' + row, tglUp(l.tglKredit), 3), 3) + L1('G', str('G' + row, tglUp(l.jatuhTempo), 3), 3)
+        + L1('H', l.pinjaman == null ? blank('H' + row, 4) : num('H' + row, l.pinjaman, 4), 4)
+        + (pa.start ? str('I' + row, ketText(pa.i), ketSt(pa.i)) : blank('I' + row, ketSt(pa.i)))
+        + (g.surat ? (r === 0 ? str('J' + row, '✓ Kirim Surat', 10) : blank('J' + row, 10)) : blank('J' + row, 3))
         + '</row>';
-    });
-    if (rows > 1) merges.push(`B${first}:B${last}`, `D${first}:D${last}`, `H${first}:H${last}`, `I${first}:I${last}`);
-    n += rows;
+      if (la.start && la.span > 1) for (const c of 'ACEFGH') merges.push(`${c}${row}:${c}${row + la.span - 1}`);
+      if (pa.start && pa.span > 1) merges.push(`B${row}:B${row + pa.span - 1}`, `I${row}:I${row + pa.span - 1}`);
+    }
+    if (R > 1) merges.push(`D${first}:D${last}`, `J${first}:J${last}`);
+    if (used + blockH > pageH && first > 5) { brks.push(first - 1); used = HEAD; }
+    used += blockH;
+    n += R;
   }
   const files = {
     '[Content_Types].xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
     '_rels/.rels': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
-    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Laporan" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Laporan" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">Laporan!$4:$4</definedName></definedNames></workbook>`,
     'xl/_rels/workbook.xml.rels': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
     'xl/styles.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;Rp&quot;#,##0"/></numFmts>
@@ -752,7 +843,7 @@ function buildXlsx(groupsR, title) {
 <xf fontId="3" fillId="5" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
 <xf fontId="2" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
 </cellXfs></styleSheet>`,
-    'xl/worksheets/sheet1.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="17" customWidth="1"/><col min="3" max="3" width="20" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/><col min="5" max="6" width="14" customWidth="1"/><col min="7" max="7" width="15" customWidth="1"/><col min="8" max="8" width="28" customWidth="1"/><col min="9" max="9" width="15" customWidth="1"/></cols><sheetData>${sheet}</sheetData><mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`,
+    'xl/worksheets/sheet1.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols><col min="1" max="1" width="6" customWidth="1"/><col min="2" max="2" width="17" customWidth="1"/><col min="3" max="3" width="20" customWidth="1"/><col min="4" max="4" width="30" customWidth="1"/><col min="5" max="5" width="10" customWidth="1"/><col min="6" max="7" width="14" customWidth="1"/><col min="8" max="8" width="15" customWidth="1"/><col min="9" max="9" width="28" customWidth="1"/><col min="10" max="10" width="15" customWidth="1"/></cols><sheetData>${sheet}</sheetData><mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>${brks.length ? `<rowBreaks count="${brks.length}" manualBreakCount="${brks.length}">${brks.map(b => `<brk id="${b}" max="16383" man="1"/>`).join('')}</rowBreaks>` : ''}</worksheet>`,
   };
   return zipStore(files);
 }
@@ -783,6 +874,9 @@ function zipStore(files) {
 
 // kode produk = 2 digit setelah tahun kredit: 10552 | 26 | 01 | 0017443
 const PRODUK = { '01': 'KCA', '12': 'Flexi', '32': 'Tabungan Emas' };
+// kode singkat untuk kolom PRODUK: 5 digit outlet | 2 digit tahun | 2 digit produk
+const PRODUK_KODE = { '01': 'KCA', '12': 'FLEXI', '32': 'GTE' };
+const kodeProduk = (sbg) => { const k = String(sbg).slice(7, 9); return PRODUK_KODE[k] || k; };
 const namaProduk = (sbg) => { const k = String(sbg).slice(7, 9); return PRODUK[k] || `Kode ${k}`; };
 function makeReport() {
   const t = new Date();
@@ -858,7 +952,7 @@ $('files').addEventListener('click', (e) => {
 });
 $('file').addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
 // ---------- update otomatis (khusus versi offline .html) ----------
-const APP_BUILD = 2026120403, APP_VERSION = '04 Des 2026 (3)';
+const APP_BUILD = 2026120405, APP_VERSION = '04 Des 2026 (5)';
 const OFFLINE = !!document.getElementById('lib-pdfjs');
 const UPDATE_BASE = (() => { try { return localStorage.getItem('waJT.updateBase'); } catch (e) { return null; } })() || 'https://raw.githubusercontent.com/dronerhadi/wa-jatuh-tempo/main/';
 const updBox = $('updBox');
