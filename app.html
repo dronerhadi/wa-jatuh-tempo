@@ -62,6 +62,16 @@
     border-radius: 12px; padding: 8px 12px 8px 8px; font-size: 13.5px; font-weight: 600; }
   .step span { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--pg-lime); color: var(--pg-deep); font-weight: 800; font-size: 13px; }
 
+  .step.vid { cursor: pointer; font-family: inherit; color: var(--pg-deep); background: var(--pg-lime); border-color: var(--pg-lime); box-shadow: 0 8px 20px -10px rgba(191,215,48,.9); transition: .15s; }
+  .step.vid span { background: var(--pg-deep); color: var(--pg-lime); font-size: 11px; }
+  .step.vid:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .vmodal { position: fixed; inset: 0; z-index: 100; background: rgba(0,20,16,.82); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px; }
+  .vmodal[hidden] { display: none; }
+  .vbox { width: min(1100px, 100%); background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
+  .vbox .vt { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--pg-dark); color: #fff; font-weight: 700; font-size: 14px; }
+  .vbox .vt button { border: 0; background: rgba(255,255,255,.15); color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .vbox video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .vbox .vmsg { color: #fff; padding: 30px; text-align: center; font-size: 14px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 60px; position: relative; z-index: 2; }
 
   /* ---------- upload ---------- */
@@ -238,9 +248,15 @@
       <div class="step"><span>1</span>Upload PDF</div>
       <div class="step"><span>2</span>Kirim WA &amp; pilih status</div>
       <div class="step"><span>3</span>Download laporan</div>
+      <button type="button" class="step vid" id="vidBtn"><span>▶</span>Panduan Video</button>
     </div>
   </div>
 </section>
+
+<div class="vmodal" id="vModal" hidden><div class="vbox">
+  <div class="vt"><span>▶ Panduan Video · WA Nasabah Jatuh Tempo</span><button type="button" id="vClose">✕ Tutup</button></div>
+  <video id="vPlayer" controls playsinline preload="none"></video>
+</div></div>
 
 <div class="wrap">
   <div class="upd" id="updBox" hidden></div>
@@ -842,7 +858,7 @@ $('files').addEventListener('click', (e) => {
 });
 $('file').addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
 // ---------- update otomatis (khusus versi offline .html) ----------
-const APP_BUILD = 2026120402, APP_VERSION = '04 Des 2026 (2)';
+const APP_BUILD = 2026120403, APP_VERSION = '04 Des 2026 (3)';
 const OFFLINE = !!document.getElementById('lib-pdfjs');
 const UPDATE_BASE = (() => { try { return localStorage.getItem('waJT.updateBase'); } catch (e) { return null; } })() || 'https://raw.githubusercontent.com/dronerhadi/wa-jatuh-tempo/main/';
 const updBox = $('updBox');
@@ -888,6 +904,20 @@ if (OFFLINE) {
     $('updLater').onclick = () => { updBox.hidden = true; };
   } else checkUpdate(false);
 }
+
+// ---------- panduan video ----------
+const VIDEO_URL = OFFLINE ? 'https://dronerhadi.github.io/wa-jatuh-tempo/panduan-video.mp4' : './panduan-video.mp4';
+$('vidBtn').addEventListener('click', () => {
+  const v = $('vPlayer');
+  if (!v.src) v.src = VIDEO_URL;
+  v.onerror = () => { v.insertAdjacentHTML('afterend', '<div class="vmsg">Video tidak bisa diputar. Pastikan komputer tersambung ke internet.</div>'); v.onerror = null; };
+  $('vModal').hidden = false;
+  try { v.play().catch(() => {}); } catch (e) {}
+});
+const closeVid = () => { $('vModal').hidden = true; try { $('vPlayer').pause(); } catch (e) {} };
+$('vClose').addEventListener('click', closeVid);
+$('vModal').addEventListener('click', (e) => { if (e.target.id === 'vModal') closeVid(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('vModal').hidden) closeVid(); });
 
 const drop = $('drop');
 ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
