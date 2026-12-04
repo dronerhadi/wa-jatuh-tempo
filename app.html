@@ -204,6 +204,9 @@
   .foot { color: var(--muted); font-size: 12.5px; margin-top: 18px; text-align: center; line-height: 1.6; }
   .credit { margin: 26px auto 0; display: flex; justify-content: center; }
   .credit span { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; background: #fff; border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; }
+  .contact { text-align: center; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .contact a { color: var(--pg-dark); font-weight: 800; text-decoration: none; border-bottom: 1.5px solid var(--pg-lime); }
+  .contact a:hover { color: var(--pg-green); }
   .credit b { color: var(--pg-dark); font-weight: 800; }
   .credit i { width: 8px; height: 8px; border-radius: 50%; background: var(--pg-green); }
 
@@ -299,6 +302,7 @@
     <p class="foot">Tombol "Kirim WA" membuka WhatsApp dengan pesan yang sudah terisi, lalu tekan kirim di WhatsApp. Setelah cek di WhatsApp, pilih statusnya (Centang 2 / Centang 1 / Tidak ada WA). Setelah itu muncul tindak lanjut opsional (pilih salah satu): Telpon Tidak Diangkat, Nomor HP Salah, Rencana Perpanjang / Tebus, Minta Dilelang, ditambah centang Kirim Surat. Nomor HP tidak aktif? Klik "＋ Tambah nomor HP" di kartu nasabah. Status tersimpan di browser ini dan direset tiap hari.</p>
   </section>
   <div class="credit"><span><i></i>WA Nasabah Jatuh Tempo · by <b>P94178</b></span></div>
+  <p class="contact">Have an idea or suggestion for the next update? Contact me – <a href="https://wa.me/6282247776742" target="_blank" rel="noopener">0822-4777-6742</a></p>
 </div>
 
 <script type="module">
@@ -838,7 +842,7 @@ $('files').addEventListener('click', (e) => {
 });
 $('file').addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
 // ---------- update otomatis (khusus versi offline .html) ----------
-const APP_BUILD = 2026120401, APP_VERSION = '04 Des 2026';
+const APP_BUILD = 2026120402, APP_VERSION = '04 Des 2026 (2)';
 const OFFLINE = !!document.getElementById('lib-pdfjs');
 const UPDATE_BASE = (() => { try { return localStorage.getItem('waJT.updateBase'); } catch (e) { return null; } })() || 'https://raw.githubusercontent.com/dronerhadi/wa-jatuh-tempo/main/';
 const updBox = $('updBox');
