@@ -1,8 +1,7 @@
 {
-  "build": 2026120405,
-  "version": "04 Des 2026 (5)",
+  "build": 2026120501,
+  "version": "05 Des 2026",
   "notes": [
-    "Laporan: data satu nasabah tidak lagi terpotong di batas halaman saat dicetak.",
-    "Judul kolom tampil ulang di setiap halaman cetak."
+    "Perlindungan identitas pembuat (bekerja di belakang layar, tampilan tidak berubah)."
   ]
 }
